@@ -36,6 +36,7 @@
 *.exe
 *.out
 *.app
+jamal
 
 # debug information files
 *.dwo
