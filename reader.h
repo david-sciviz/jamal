@@ -22,7 +22,7 @@ static const TokenStruct regs[] = {
             { TokenTypes::QUOTE,           std::regex("\'")     },
             { TokenTypes::BOOLEAN,         std::regex("true")   },
             { TokenTypes::BOOLEAN,         std::regex("false")  },
-            { TokenTypes::NUMBER,          std::regex("[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)") },
+            { TokenTypes::NUMBER,          std::regex("[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([Ee][+-]?[0-9]+)?") },
             { TokenTypes::IDENTIFIER,      std::regex("[+-=/*]")  },
             { TokenTypes::IDENTIFIER,      std::regex("[_a-zA-Z][_\\w]*")  }
 };
