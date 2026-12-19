@@ -4,6 +4,6 @@
 #include "types.h"
 #include <string>
 
-std::string print_string(JamalType *jal);
+std::string print_string(JamalTypePtr jal);
 
 #endif

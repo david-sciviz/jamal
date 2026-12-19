@@ -86,6 +86,26 @@ JamalType *read_list(Tokenizer &token, const std::string &beg, const std::string
     return new JamalList(cur_tok, beg, end, ast);
 }
 
+JamalType *read_number(Tokenizer &token) {
+#ifdef DEBUG_OUT
+    std::cout <<"read_number() " <<token.peek() <<std::endl;
+#endif
+    JamalNumber *ast = new JamalNumber(token.peek_tok(), token.peek());
+    token.next();
+
+    return ast;
+}
+
+JamalType *read_boolean(Tokenizer &token) {
+#ifdef DEBUG_OUT
+    std::cout <<"read_boolean() " <<token.peek() <<std::endl;
+#endif
+    JamalBoolean *ast = new JamalBoolean(token.peek_tok(), token.peek());
+    token.next();
+
+    return ast;
+}
+
 JamalType *read_atom(Tokenizer &token) {
 #ifdef DEBUG_OUT
     std::cout <<"read_atom() " <<token.peek() <<std::endl;
@@ -106,5 +126,12 @@ JamalType* read_form(Tokenizer &token) {
         token.next();
         return read_list(token, "{", "}");
     }
+    if (token.peek_tok() == NUMBER) {
+        return read_number(token);
+    }
+    if (token.peek_tok() == BOOLEAN) {
+        return read_boolean(token);
+    }
+
     return read_atom(token);
 }
